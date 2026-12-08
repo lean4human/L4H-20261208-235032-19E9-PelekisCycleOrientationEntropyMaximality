@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-235032-19E9-PelekisCycleOrientationEntropyMaximality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 3$ be an integer and let $\\mathcal G_n=\\mathcal D_{n,n,2}$ be the class of loopless multigraphs with $n$ vertices and exactly $n$ edges counted with multiplicity. In each $G\\in\\mathcal G_n$, orient every edge independently toward one of its two endpoints, each with probability $1/2$. Let $X_G$ count the vertices with positive in-degree, and write $C_n$ for the cycle on $n$ vertices.\n\nIs it true that for every $n\\ge 3$ and every $G\\in\\mathcal G_n$,\n$$\n\\mathrm H(X_G)\\le \\mathrm H(X_{C_n})?\n$$",
+          "title": "Pelekis’s conjecture on cycle maximality for orientation-count entropy",
+          "value": "This is the equal-edge-and-vertex case of the coloured-coin entropy problem. It asks whether the cyclic arrangement maximizes the uncertainty in the number of distinct colours seen."
+        },
+        "zh": {
+          "statement": "设整数 $n\\ge 3$，令 $\\mathcal G_n=\\mathcal D_{n,n,2}$ 为所有具有 $n$ 个顶点和恰好 $n$ 条边（按重数计）的无自环多重图组成的类。对每个 $G\\in\\mathcal G_n$，把每条边独立地定向到它的一个端点，选取两个端点的概率各为 $1/2$。令 $X_G$ 为入度为正的顶点数，并以 $C_n$ 表示 $n$ 顶点圈图。\n\n对每个 $n\\ge 3$ 和每个 $G\\in\\mathcal G_n$，是否都有\n$$\n\\mathrm H(X_G)\\le \\mathrm H(X_{C_n})?\n$$",
+          "title": "Pelekis 关于圈图取到随机定向计数最大熵的猜想",
+          "value": "这是彩色硬币熵极值问题中硬币数等于颜色数的情形，询问把各个颜色对排成一个圈能否使观察到的颜色种数具有最大的熵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christos Pelekis"
+        ],
+        "locator": "§1, unnumbered conjecture immediately after Theorem 1.5 in arXiv:1808.04166v1, p. 4, and in the paragraph following Theorem 1.5 in the journal, printed p. 123 (PDF p. 5).",
+        "path": "README.md",
+        "prior_credit": "Christos Pelekis posed the conjecture. TrureTuring records a written counterexample on five vertices in the degree-balance dossier, at the fixed revision cited above. The Lean4Human disproof compares C_3 directly with the three-vertex multigraph from the TrureTuring degree-balance certificate and reuses its entropy identity.",
+        "revision": "4f6e6b3b26d971f88042c0a70c215f7ffeb80af7",
+        "sha256": "cfb2563914e4c46687f8584f6acbc1b38ce8c728a67af28a7eebcce9974d0a96"
+      },
+      "state": "preparing",
+      "target_digest": "1479fbf946524796e612b7fc2cc4ea8fe9b241d5f25ce3666c4df2d0093fede5"
+    }
+  }
 }
