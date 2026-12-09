@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest size is three. Isolated vertices are still members of Fin n and parallel edges have separate indices.",
+      "clause": "graph-domain",
+      "conclusion": "The inequality holds over the complete competitor class D_{n,n,2}.",
+      "definitions": "Vertices and edge occurrences are independently indexed by Fin n. Distinct indices may carry equal two-element sets.",
+      "dependencies": "Fin n supplies n labels for vertices and n independent indices for edge occurrences. Finset.card = 2 requires two distinct endpoints at each edge index.",
+      "hypotheses": "The common size is n≥3 and every edge has two distinct endpoints.",
+      "nonvacuity": "At every allowed size the cycle gives at least one member of the comparison class.",
+      "quantifiers": "Every integer n≥3 and every indexed edge family at that size.",
+      "scope_and_credit": "Pelekis defines D_{n,m,r} and G_n on preprint p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two identical edge sets at different indices still have independent choices.",
+      "clause": "uniform-independent-orientation",
+      "conclusion": "Every legal orientation has the same probability 2^(-n).",
+      "definitions": "A legal function chooses one endpoint at each index.",
+      "dependencies": "Finset filtering and the pinned orientations_eq lemma for the proof.",
+      "hypotheses": "With each edge of size two, the product of the numbers of choices is 2^n.",
+      "nonvacuity": "Every indexed edge has two choices.",
+      "quantifiers": "All functions from edge occurrences to vertices are filtered by legality at every index.",
+      "scope_and_credit": "Pelekis, preprint p. 3, specifies independent uniform orientation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolated vertices are never chosen. The count is at most n.",
+      "clause": "positive-indegree-count",
+      "conclusion": "The image size gives the random variable X_G.",
+      "definitions": "The image is precisely the vertices chosen at least once.",
+      "dependencies": "Finset.univ.image orientation collects all selected endpoints and removes repeated vertices. Taking its cardinality counts positive in-degree vertices exactly once.",
+      "hypotheses": "Orientations range over all legal functions.",
+      "nonvacuity": "Each admissible family has a legal orientation and for n≥3 it chooses at least one vertex.",
+      "quantifiers": "One count for each admissible orientation.",
+      "scope_and_credit": "Pelekis defines X_G via positive in-degree. The complementary count has identical entropy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final edge wraps around to zero. At n=3 the three edge sets form the triangle.",
+      "clause": "cyclic-comparator",
+      "conclusion": "The comparator is the standard n-cycle.",
+      "definitions": "Fin.ofNat reduces the successor modulo n.",
+      "dependencies": "Fin.ofNat and the checked cycle-cardinality lemma in the review build.",
+      "hypotheses": "The target applies for n≥3, where the successor differs from i and the unordered edges form C_n.",
+      "nonvacuity": "The cycle is a valid competitor for every allowed n, with n occurrences each of size two.",
+      "quantifiers": "There is one edge for each residue i in Fin n.",
+      "scope_and_credit": "Pelekis uses C_n for n≥3 in Theorem 1.5 and Lemma 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero count is harmless under the convention and n is included in Finset.range (n+1).",
+      "clause": "entropy-in-bits",
+      "conclusion": "The sum is Shannon entropy in bits.",
+      "definitions": "The probability is the corresponding orientation count divided by 2^n in ℝ.",
+      "dependencies": "Mathlib Real.logb. The disproof uses the pinned sum_entropy_formula.",
+      "hypotheses": "Independent uniform orientations supply the common denominator. Zero probability contributes zero.",
+      "nonvacuity": "The denominator is positive and the finite orientation counts sum to 2^n.",
+      "quantifiers": "Sum over k=0,…,n, including outcomes with zero count.",
+      "scope_and_credit": "The fixed Pelekis preprint gives Shannon entropy with logarithms in base 2 on page 2. The target uses Real.logb 2 and includes zero-mass outcomes, whose summands vanish.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=3 is admissible and one strict reverse inequality refutes the universal proposition.",
+      "clause": "maximality",
+      "conclusion": "The entropy of the cycle is at least the entropy of each competitor.",
+      "definitions": "Compare competitor and cycle with the same orientation law and count.",
+      "dependencies": "Lean target definition and the independently compiled wishpool_disproof.",
+      "hypotheses": "The edge family has n two-element edges on n vertices.",
+      "nonvacuity": "The cycle itself attains equality when used as its own competitor.",
+      "quantifiers": "For every n≥3 and every uniform edge family as above.",
+      "scope_and_credit": "Christos Pelekis posed the claim. TrureTuring supplies the written five-vertex comparison and the ingredients of the Lean three-vertex refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "961cf07a557cdcf7569f33bbc0f2f37d95f27a7f3b3540108f3252d2b34d3c45",
+  "repository": "lean4human/L4H-20261208-235032-19E9-PelekisCycleOrientationEntropyMaximality",
+  "reviewer_operation": "site-review-njXiR0SG27ZS7Jh4PaFMg0dVIUsR1gMjb_cNiBGXr7o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both paper versions state the universal cycle comparison after Theorem 1.5. The frozen manuscript and the canonical Lean target preserve the full multigraph class, the independent uniform orientation of each edge occurrence, the positive in-degree count, the bit entropy, and the direction of the inequality. The Lean refutation checks the admissible three-vertex graph with edges 01, 01, 02. Its eight orientations give counts (0, 1, 5, 2) by number of vertices hit, while the triangle gives (0, 0, 6, 2). The resulting strict reverse inequality refutes the universal claim.",
+  "source_digest": "cfb2563914e4c46687f8584f6acbc1b38ce8c728a67af28a7eebcce9974d0a96",
+  "target_id": "proposition"
+}

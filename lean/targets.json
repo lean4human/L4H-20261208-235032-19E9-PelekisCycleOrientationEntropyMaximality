@@ -24,6 +24,30 @@
           "value": "这是彩色硬币熵极值问题中硬币数等于颜色数的情形，询问把各个颜色对排成一个圈能否使观察到的颜色种数具有最大的熵。"
         }
       },
+      "review": {
+        "boundary_cases": "n=3, parallel edges, isolated vertices, cyclic wraparound, and zero-probability outcomes are included.",
+        "correspondence": {
+          "conclusion": "For every admissible graph its orientation-count entropy is at most that of the n-cycle.",
+          "correspondence": "The English and Chinese publication text agree. Edge indices preserve multiplicity, Finset cardinality imposes distinct endpoints, the successor constructs the cycle, and the count-and-divide formula evaluates the same entropy.",
+          "definitions": "The class G_n is D_{n,n,2}. A random orientation chooses one endpoint uniformly and independently per edge occurrence. The objective is bit entropy of the positive-in-degree count.",
+          "hypotheses": "All n≥3, exactly n vertices and n loopless edges with multiplicity. Parallel edges and isolated vertices are allowed.",
+          "reviewer": "site-review-njXiR0SG27ZS7Jh4PaFMg0dVIUsR1gMjb_cNiBGXr7o",
+          "scope": "The comparison with the cycle examines one candidate at m=n and r=2 in Problem 1.2. Conjecture 1.3 asks whether entropy maximizers have balanced degrees. The unnumbered comparison in Section 4 concerns circular r-uniform hypergraphs with r≥3. Conjecture 4.1 asks for a lower bound on the entropy of those circular hypergraphs.",
+          "source_statement": "Christos Pelekis, arXiv:1808.04166v1, §1 p. 4, first sentence after Theorem 1.5, and Le Matematiche 74(1) (2019), printed p. 123, DOI 10.4418/2019.74.1.8."
+        },
+        "dependencies": "Mathlib finite sets and logarithms, Pelekis §§1 and 3, and the pinned TrureTuring orientation filter and entropy formula.",
+        "domains": "n is a natural number at least three. Both vertices and edge occurrences use Fin n. Entropy is real-valued.",
+        "evidence": {
+          "audit_sha256": "521c9460f27e3c46b747ace9d993ba5311758a952f90dc593975923705d35804",
+          "owner_pull_request": 1,
+          "proposal_sha256": "961cf07a557cdcf7569f33bbc0f2f37d95f27a7f3b3540108f3252d2b34d3c45"
+        },
+        "nonvacuity": "For every n≥3 the cycle itself has n two-element edges and at least one legal orientation.",
+        "preparer": "site-publication-4f6e6b3b26d971f88042c0a70c215f7ffeb80af7",
+        "reviewer": "site-review-njXiR0SG27ZS7Jh4PaFMg0dVIUsR1gMjb_cNiBGXr7o",
+        "source_sha256": "cfb2563914e4c46687f8584f6acbc1b38ce8c728a67af28a7eebcce9974d0a96",
+        "target_digest": "1479fbf946524796e612b7fc2cc4ea8fe9b241d5f25ce3666c4df2d0093fede5"
+      },
       "source": {
         "authors": [
           "Christos Pelekis"
@@ -34,7 +58,7 @@
         "revision": "4f6e6b3b26d971f88042c0a70c215f7ffeb80af7",
         "sha256": "cfb2563914e4c46687f8584f6acbc1b38ce8c728a67af28a7eebcce9974d0a96"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1479fbf946524796e612b7fc2cc4ea8fe9b241d5f25ce3666c4df2d0093fede5"
     }
   }

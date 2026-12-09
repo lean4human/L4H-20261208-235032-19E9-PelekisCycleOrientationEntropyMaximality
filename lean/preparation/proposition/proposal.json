@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 3$ be an integer and let $\\mathcal G_n=\\mathcal D_{n,n,2}$ be the class of loopless multigraphs with $n$ vertices and exactly $n$ edges counted with multiplicity.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →\n    ∀ edges : Fin n → Finset (Fin n), (∀ i, (edges i).card = 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "orient every edge independently toward one of its two endpoints, each with probability $1/2$.",
+      "id": "uniform-independent-orientation",
+      "lean_fragment": "Finset.univ.filter (fun o => ∀ i, o i ∈ edges i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X_G$ count the vertices with positive in-degree",
+      "id": "positive-indegree-count",
+      "lean_fragment": "(Finset.univ.image orientation).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On vertex set $\\mathbb Z/n\\mathbb Z$, the cycle $C_n$ has the edge $\\{i,i+1\\}$ for each $i$.",
+      "id": "cyclic-comparator",
+      "lean_fragment": "{i, Fin.ofNat n (i.val + 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Shannon entropy in bits is $\\mathrm H(X)=-\\sum_{k=0}^{n}p_k\\log_2 p_k$",
+      "id": "entropy-in-bits",
+      "lean_fragment": "-p * Real.logb 2 p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathrm H(X_G)\\le \\mathrm H(X_{C_n})?",
+      "id": "maximality",
+      "lean_fragment": "PelekisCycleEntropy.entropy edges ≤ PelekisCycleEntropy.entropy (PelekisCycleEntropy.cycle n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f6e6b3b26d971f88042c0a70c215f7ffeb80af7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition compares the cycle against every eligible loopless multigraph, keeping repeated occurrences independent. The three-vertex graph with edge occurrences 01, 01, 02 has strictly greater entropy.",
+      "credit": "Christos Pelekis posed the conjecture. His Theorem 1.5 bounds the cycle entropy and Lemma 3.1 credits Pelekis and Schauer for an earlier cycle-distribution result. TrureTuring records a written five-vertex counterexample and supplies the three-vertex witness and entropy identity used in the Lean refutation.",
+      "motivation": "With n fair two-sided coins colored from n colors, the observed number of distinct colors has an entropy that depends on the arrangement of pairs. Pelekis asks whether pairing consecutive colors in a cycle yields the largest entropy.",
+      "statement": "Let $n\\ge 3$ be an integer and let $\\mathcal G_n=\\mathcal D_{n,n,2}$ be the class of loopless multigraphs with $n$ vertices and exactly $n$ edges counted with multiplicity. In each $G\\in\\mathcal G_n$, orient every edge independently toward one of its two endpoints, each with probability $1/2$. Let $X_G$ count the vertices with positive in-degree, and write $C_n$ for the cycle on $n$ vertices.\n\nIs it true that for every $n\\ge 3$ and every $G\\in\\mathcal G_n$,\n$$\n\\mathrm H(X_G)\\le \\mathrm H(X_{C_n})?\n$$",
+      "title": "Pelekis’s conjecture on cycle maximality for orientation-count entropy"
+    },
+    "zh": {
+      "contribution": "Lean 命题比较圈图和每个合格的无自环多重图，每次重边出现单独定向。由 01、01、02 三条边组成的三顶点图的熵严格大于三圈。",
+      "credit": "Christos Pelekis 提出猜想，定理 1.5 给出圈图熵下界，引理 3.1 引用 Pelekis 与 Schauer 的早期圈图分布结果。TrureTuring 记录了五顶点书面反例，并提供 Lean 否证使用的三顶点见证和熵恒等式。",
+      "motivation": "用 n 种颜色给 n 枚公平硬币着色时，观察到的不同颜色数的熵会随颜色配对而变。Pelekis 提问沿圈配对能否使这一熵达到最大。",
+      "statement": "设整数 $n\\ge 3$，令 $\\mathcal G_n=\\mathcal D_{n,n,2}$ 为所有具有 $n$ 个顶点和恰好 $n$ 条边（按重数计）的无自环多重图组成的类。对每个 $G\\in\\mathcal G_n$，把每条边独立地定向到它的一个端点，选取两个端点的概率各为 $1/2$。令 $X_G$ 为入度为正的顶点数，并以 $C_n$ 表示 $n$ 顶点圈图。\n\n对每个 $n\\ge 3$ 和每个 $G\\in\\mathcal G_n$，是否都有\n$$\n\\mathrm H(X_G)\\le \\mathrm H(X_{C_n})?\n$$",
+      "title": "Pelekis 关于圈图取到随机定向计数最大熵的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-235032-19E9-PelekisCycleOrientationEntropyMaximality",
+  "review_scope": {
+    "boundary_cases": "n=3, parallel edges, isolated vertices, cyclic wraparound, and zero-probability outcomes are included.",
+    "correspondence": {
+      "conclusion": "For every admissible graph its orientation-count entropy is at most that of the n-cycle.",
+      "correspondence": "The English and Chinese publication text agree. Edge indices preserve multiplicity, Finset cardinality imposes distinct endpoints, the successor constructs the cycle, and the count-and-divide formula evaluates the same entropy.",
+      "definitions": "The class G_n is D_{n,n,2}. A random orientation chooses one endpoint uniformly and independently per edge occurrence. The objective is bit entropy of the positive-in-degree count.",
+      "hypotheses": "All n≥3, exactly n vertices and n loopless edges with multiplicity. Parallel edges and isolated vertices are allowed.",
+      "reviewer": "site-review-njXiR0SG27ZS7Jh4PaFMg0dVIUsR1gMjb_cNiBGXr7o",
+      "scope": "The comparison with the cycle examines one candidate at m=n and r=2 in Problem 1.2. Conjecture 1.3 asks whether entropy maximizers have balanced degrees. The unnumbered comparison in Section 4 concerns circular r-uniform hypergraphs with r≥3. Conjecture 4.1 asks for a lower bound on the entropy of those circular hypergraphs.",
+      "source_statement": "Christos Pelekis, arXiv:1808.04166v1, §1 p. 4, first sentence after Theorem 1.5, and Le Matematiche 74(1) (2019), printed p. 123, DOI 10.4418/2019.74.1.8."
+    },
+    "dependencies": "Mathlib finite sets and logarithms, Pelekis §§1 and 3, and the pinned TrureTuring orientation filter and entropy formula.",
+    "domains": "n is a natural number at least three. Both vertices and edge occurrences use Fin n. Entropy is real-valued.",
+    "nonvacuity": "For every n≥3 the cycle itself has n two-element edges and at least one legal orientation.",
+    "preparer": "site-publication-4f6e6b3b26d971f88042c0a70c215f7ffeb80af7",
+    "reviewer": "site-review-njXiR0SG27ZS7Jh4PaFMg0dVIUsR1gMjb_cNiBGXr7o",
+    "source_sha256": "cfb2563914e4c46687f8584f6acbc1b38ce8c728a67af28a7eebcce9974d0a96",
+    "target_digest": "1479fbf946524796e612b7fc2cc4ea8fe9b241d5f25ce3666c4df2d0093fede5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christos Pelekis"
+    ],
+    "locator": "§1, unnumbered conjecture immediately after Theorem 1.5 in arXiv:1808.04166v1, p. 4, and in the paragraph following Theorem 1.5 in the journal, printed p. 123 (PDF p. 5).",
+    "path": "README.md",
+    "prior_credit": "Christos Pelekis posed the conjecture. TrureTuring records a written counterexample on five vertices in the degree-balance dossier, at the fixed revision cited above. The Lean4Human disproof compares C_3 directly with the three-vertex multigraph from the TrureTuring degree-balance certificate and reuses its entropy identity.",
+    "revision": "4f6e6b3b26d971f88042c0a70c215f7ffeb80af7",
+    "sha256": "cfb2563914e4c46687f8584f6acbc1b38ce8c728a67af28a7eebcce9974d0a96"
+  },
+  "source_digest": "cfb2563914e4c46687f8584f6acbc1b38ce8c728a67af28a7eebcce9974d0a96",
+  "sources": {
+    "README.md": {
+      "sha256": "cfb2563914e4c46687f8584f6acbc1b38ce8c728a67af28a7eebcce9974d0a96"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Base\n\n/-- The edge indexed by i joins i to its successor modulo n. -/\ndef PelekisCycleEntropy.cycle (n : ℕ) (i : Fin n) : Finset (Fin n) :=\n  letI : NeZero n := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt i.isLt)⟩\n  {i, Fin.ofNat n (i.val + 1)}\n\n/-- The number of vertices chosen by at least one edge. -/\ndef PelekisCycleEntropy.chosenCount {n : ℕ} (orientation : Fin n → Fin n) : ℕ :=\n  (Finset.univ.image orientation).card\n\n/-- For n independently oriented two-element edges, each admissible orientation has mass 2⁻ⁿ. -/\nnoncomputable def PelekisCycleEntropy.entropy {n : ℕ} (edges : Fin n → Finset (Fin n)) : ℝ :=\n  ∑ k ∈ Finset.range (n + 1),\n    let p := (((Finset.univ.filter (fun o => ∀ i, o i ∈ edges i)).filter\n      (fun o => PelekisCycleEntropy.chosenCount o = k)).card : ℝ) / (2 : ℝ) ^ n;\n    -p * Real.logb 2 p\n\n/-- Pelekis's unnumbered cycle maximality conjecture following Theorem 1.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    ∀ edges : Fin n → Finset (Fin n), (∀ i, (edges i).card = 2) →\n      PelekisCycleEntropy.entropy edges ≤ PelekisCycleEntropy.entropy (PelekisCycleEntropy.cycle n)\n",
+    "state": "preparing",
+    "target_digest": "1479fbf946524796e612b7fc2cc4ea8fe9b241d5f25ce3666c4df2d0093fede5"
+  },
+  "target_id": "proposition"
+}
